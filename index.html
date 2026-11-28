@@ -1377,7 +1377,7 @@ function buildGrid(){
   DATA.pins.forEach(p=>{
     const el = document.createElement("div");
     // ★ V6.6c 章序软锁：第1章恒开，第N章需第N-1章在当前轮完成（答错可重试，永不卡死）；已完成章可随时复习
-    const unlocked = p.pin===1 || !!doneMap[p.pin-1] || !!doneMap[p.pin];
+    const unlocked = true;  // V5.2.2: 去章序锁，任意章可直接点开（已读章仍高亮，未读章保持原色）
     el.className = "pill" + (doneMap[p.pin]?" done":"") + (curPin===p.pin?" cur":"") + (unlocked?"":" locked");
     el.innerHTML = `<div class="n">第${p.pin}章</div><div class="nm">${esc(p.name.replace(/第.+$/,""))}</div>`;
     el.onclick = ()=>{ if(!unlocked){ toast("先把第"+(p.pin-1)+"章读完，这里就开啦～"); return; } openPin(p.pin); };
